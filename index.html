@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skein: ИИ-агент для бухгалтерии и закупок</title>
+<!--seo-->
+<meta name="description" content="Skein разбирает почту, счета и таблицы, сверяет их между собой, напоминает поставщикам о сроках и готовит закрытие месяца. Демо-проект, компания вымышленная.">
+<link rel="canonical" href="https://souwerop-lab.github.io/skein-ru/">
+<meta property="og:url" content="https://souwerop-lab.github.io/skein-ru/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="Skein">
+<meta property="og:title" content="Skein: ИИ-агент для бухгалтерии и закупок">
+<meta property="og:description" content="Skein разбирает почту, счета и таблицы, сверяет их между собой, напоминает поставщикам о сроках и готовит закрытие месяца. Демо-проект, компания вымышленная.">
+<meta property="og:image" content="https://souwerop-lab.github.io/skein-ru/og-ru.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#5f7489">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"#org","name":"Skein","legalName":"Skein (вымышленная демо-компания)","url":"https://souwerop-lab.github.io/skein-ru/","description":"ИИ-агент для финансовых и операционных команд: сверка счетов, напоминания поставщикам и закрытие месяца. Демо-проект, компания вымышленная.","image":"https://souwerop-lab.github.io/skein-ru/assets/og.jpg","hasOfferCatalog":{"@type":"OfferCatalog","name":"Тарифы","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Старт","description":"1 сценарий, до 500 документов в месяц (примерная цена)"},"price":69900,"priceCurrency":"RUB"},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Команда","description":"5 сценариев, до 5000 документов в месяц, проведение в ERP (примерная цена)"},"price":189000,"priceCurrency":"RUB"},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Корпоративный","description":"Неограниченное число сценариев, Единый вход (SSO) и выбор региона, выгрузка журнала (цена по запросу)"}}]}}]}</script>
+<!--/seo-->
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts-ru/Geist-ru.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts-ru/GeistMono-ru.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="assets/img/b-start-m.webp" media="(max-width:820px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/img/b-start-d.webp" media="(min-width:821px)" fetchpriority="high">
+<script>document.documentElement.style.setProperty("--vh",(innerHeight/100)+"px")</script>
+<link rel="stylesheet" href="assets/fonts.css?v=my0e4b05">
+<link rel="stylesheet" href="assets/site.css?v=my0e4b05">
+<noscript><style>.rv{opacity:1;transform:none}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#use-cases">Перейти к содержанию</a>
+
+<div class="stage" aria-hidden="true">
+  <picture><source media="(max-width:820px)" srcset="assets/img/b-start-m.webp"><img id="startf" src="assets/img/b-start-d.webp" alt="" width="1920" height="1080" fetchpriority="high"></picture>
+  <picture><source media="(max-width:820px)" srcset="assets/img/b-end-m.webp"><img id="endf" src="assets/img/b-end-d.webp" alt="" width="1920" height="1080"></picture>
+  <video id="vid" muted playsinline preload="none" tabindex="-1"></video>
+</div>
+
+<div class="wrap">
+<header id="top" data-menu>
+  <a class="logo" href="#top" data-top><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 18c0-9 8-14 13-9s-3 11-8 8 0-10 9-8"/></svg>skein</a>
+  <nav id="mainnav" aria-label="Основное"><a href="#use-cases">Задачи<sup class="mono">3</sup></a><a href="#security">Безопасность</a><a href="#pricing">Цены</a><a href="#demo">Контакты</a></nav>
+  <a class="glass-btn" href="#demo">Заказать демо</a>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Меню"><span></span><span></span></button>
+</header>
+
+<main>
+<section id="s1" class="screen">
+  <div class="top">
+    <ul class="list mono rv"><li>/ Сверка счетов</li><li>/ Напоминания поставщикам</li><li>/ Закрытие месяца</li></ul>
+    <p class="intro rv">ИИ-агент берёт на себя рутину бухгалтерии и закупок: от писем до проводок в ERP.</p>
+  </div>
+  <div class="bottom">
+    <div>
+      <span class="badge mono rv">Уже в 40+ компаниях (пример)</span>
+      <h1 class="rv">Счета сверены,<br>месяц закрыт</h1>
+    </div>
+    <div class="contact rv">
+      <div class="mark" aria-hidden="true"><svg viewBox="0 0 26 26" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round" pathLength="1"><path class="loop" d="M4 18c0-9 8-14 13-9s-3 11-8 8 0-10 9-8"/></svg><span class="mono">skein</span></div>
+      <div><b>Поговорить с командой</b><small class="mono">Отвечают основатели</small><a class="pillw" href="#demo">Звонок на 15 минут &rsaquo;</a></div>
+    </div>
+  </div>
+</section>
+
+<div class="spacer" aria-hidden="true"></div>
+
+<section id="s2" class="screen">
+  <div class="top">
+    <span class="badge mono rv">Как это работает</span>
+    <p class="intro rv">Skein сам читает, проверяет и проводит документы. К вам обращается, только когда нужно решение.</p>
+  </div>
+  <div class="bottom">
+    <div>
+      <h2 class="rv">Все задачи<br>в одном списке</h2>
+      <p class="body2 rv">Skein ведёт каждую задачу от первого счёта до закрытия месяца и коротко записывает, что сделал.</p>
+      <div class="ctas rv"><a class="pillw" href="#use-cases">Посмотреть пример &rsaquo;</a><a class="ghost" href="#demo">Связаться с нами</a></div>
+    </div>
+    <div class="panel">
+      <div class="row rv"><span class="n mono">01</span><div><h3>Читает всё</h3><p>Почту, PDF и таблицы. У каждой строки есть ссылка на документ.</p></div></div>
+      <div class="row rv"><span class="n mono">02</span><div><h3>Сверяет и напоминает</h3><p>Сверяет счета с заказами и пишет поставщикам в вашем стиле.</p></div></div>
+      <div class="row rv"><span class="n mono">03</span><div><h3>Доводит до конца</h3><p>Проводит документы в ERP и раскладывает их по папкам. Вам приходит короткий итог.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="use-cases" class="screen shot">
+  <div class="shot-bg" aria-hidden="true"><picture><source media="(max-width:820px)" srcset="assets/img/k1-m.webp"><img src="assets/img/k1-d.webp" alt="" width="1672" height="941" loading="lazy"></picture></div>
+  <div class="top">
+    <ul class="list mono rv" role="tablist" aria-orientation="vertical" aria-label="Тип задачи">
+      <li role="presentation"><button role="tab" id="tab-inv" aria-controls="p-inv" aria-selected="true" data-tab="inv">Сверка счетов</button></li>
+      <li role="presentation"><button role="tab" id="tab-sup" aria-controls="p-sup" aria-selected="false" tabindex="-1" data-tab="sup">Напоминания поставщикам</button></li>
+      <li role="presentation"><button role="tab" id="tab-close" aria-controls="p-close" aria-selected="false" tabindex="-1" data-tab="close">Закрытие месяца</button></li>
+    </ul>
+    <p class="intro rv">Для финансовых отделов и закупок в командах от 20 до 200 человек.</p>
+  </div>
+  <div class="bottom">
+    <div>
+      <h2 class="rv">Что можно<br>поручить Skein</h2>
+      <p class="body2 rv">Подходят задачи, где нужно прочитать документы, сверить данные и внести результат в вашу систему.</p>
+    </div>
+    <div class="panel rv"><div class="tabpanels">
+      <div class="tabpanel on" role="tabpanel" tabindex="0" id="p-inv" aria-labelledby="tab-inv">
+        <h3>Сверка 214 счетов поставщиков с заказами</h3>
+        <p class="desc">Skein берёт счета любого формата из общей почты бухгалтерии, находит к каждому заказ и сверяет количество и цены. Если всё сходится, готовит черновик в ERP. Если нет, присылает счёт вам и объясняет почему. Работает с Gmail, Outlook, NetSuite и QuickBooks (проведение в ERP на тарифе «Команда», выгрузка в CSV на тарифе «Старт»).</p>
+        <ol>
+          <li><time class="mono">09:02</time>Прочитано 214 входящих счетов</li>
+          <li><time class="mono">09:03</time>К заказу поставщику привязано 197 счетов</li>
+          <li class="hold"><time class="mono">09:03</time>Отложено 11: цена выше заказа больше чем на 2 %</li>
+          <li class="hold"><time class="mono">09:04</time>Отложено 6: заказ не найден</li>
+          <li><time class="mono">09:04</time>В ERP проведено 197 черновиков счетов</li>
+        </ol>
+        <div class="log-sum"><b>17 счетов ждут решения.</b> Сводка отправлена финансовому директору.</div>
+        <p class="log-cap">Пример журнала задачи</p>
+      </div>
+      <div class="tabpanel" role="tabpanel" tabindex="0" id="p-sup" aria-labelledby="tab-sup">
+        <h3>Напоминания по 9 просроченным поставкам</h3>
+        <p class="desc">Skein проверяет сроки по заказам, готовит письмо каждому поставщику в вашем стиле и записывает ответы. Перед отправкой письма утверждает закупщик. Если поставщик не ответил, вопрос возвращается к закупщику.</p>
+        <ol>
+          <li><time class="mono">08:30</time>Найдено 9 заказов с просроченной датой поставки</li>
+          <li><time class="mono">08:31</time>Подготовлено 9 напоминаний, закупщики утвердили и отправили их</li>
+          <li><time class="mono">11:48</time>6 поставщиков ответили и назвали новую дату</li>
+          <li><time class="mono">11:49</time>В заказах обновлено 6 дат поставки</li>
+          <li class="hold"><time class="mono">16:00</time>3 поставщика не ответили, вопрос передан закупщику</li>
+        </ol>
+        <div class="log-sum"><b>Трём поставщикам нужно позвонить.</b> По шести заказам сроки обновлены.</div>
+        <p class="log-cap">Пример журнала задачи</p>
+      </div>
+      <div class="tabpanel" role="tabpanel" tabindex="0" id="p-close" aria-labelledby="tab-close">
+        <h3>Закрытие марта: 38 пунктов чек-листа</h3>
+        <p class="desc">В конце месяца Skein идёт по чек-листу: сверяет банковские счета, отмечает неопознанные платежи, готовит начисления. Где нужна подпись, останавливается и пишет ответственному.</p>
+        <ol>
+          <li><time class="mono">День 1</time>Сверено 4 банковских счёта</li>
+          <li class="hold"><time class="mono">День 1</time>Отмечено 3 неопознанных платежа на сумму 371&nbsp;000&nbsp;₽</li>
+          <li><time class="mono">День 2</time>Подготовлен черновик журнала начислений на проверку</li>
+          <li><time class="mono">День 2</time>Выполнено 36 из 38 пунктов чек-листа</li>
+          <li class="hold"><time class="mono">День 2</time>2 пункта ждут утверждения</li>
+        </ol>
+        <div class="log-sum"><b>Открыто 5 вопросов.</b> У каждого есть ответственный и срок.</div>
+        <p class="log-cap">Пример журнала задачи</p>
+      </div>
+    </div></div>
+  </div>
+</section>
+
+<section id="security" class="screen shot">
+  <div class="shot-bg" aria-hidden="true"><picture><source media="(max-width:820px)" srcset="assets/img/k2-m.webp"><img src="assets/img/k2-d.webp" alt="" width="1672" height="941" loading="lazy"></picture></div>
+  <div class="top">
+    <span class="badge mono rv">Контроль</span>
+    <p class="intro rv">Вы решаете, что Skein разрешено. Он записывает всё, что сделал.</p>
+  </div>
+  <div class="bottom">
+    <div>
+      <h2 class="rv">Каждое действие можно проверить</h2>
+      <p class="body2 rv">Доступ сначала только на чтение, все шаги записываются, данные хранятся в США или ЕС.</p>
+    </div>
+    <div class="panel">
+      <div class="row rv"><span class="n mono">01</span><div><h3>Сначала только чтение</h3><p>Сначала Skein только читает. Право проводить счета и отправлять письма вы включаете отдельно для каждого сценария.</p></div></div>
+      <div class="row rv"><span class="n mono">02</span><div><h3>Каждый шаг в журнале</h3><p>По каждому действию видно, из какого письма или файла взяты данные и кто его утвердил. Выгрузка журнала есть на корпоративном тарифе.</p></div></div>
+      <div class="row rv"><span class="n mono">03</span><div><h3>Где хранятся данные</h3><p>В США или ЕС. На ваших данных не обучаются модели, удалить их можно в любой момент. Выбор региона есть на корпоративном тарифе.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="results" class="screen shot">
+  <div class="shot-bg" aria-hidden="true"><picture><source media="(max-width:820px)" srcset="assets/img/k3-m.webp"><img src="assets/img/k3-d.webp" alt="" width="1672" height="941" loading="lazy"></picture></div>
+  <div class="top">
+    <span class="badge mono rv">Результаты клиентов</span>
+    <p class="intro rv">Все числа и имена на этой странице придуманы для примера.</p>
+  </div>
+  <div class="bottom">
+    <dl class="stats rv">
+      <div><dt>Время на сверку счетов</dt><dd>&minus;62&nbsp;%<span>пример</span></dd></div>
+      <div><dt>Закрытие месяца, дней</dt><dd>4,1&nbsp;&rarr;&nbsp;1,6<span>пример</span></dd></div>
+      <div><dt>Настройка одного сценария</dt><dd>11 мин<span>пример</span></dd></div>
+    </dl>
+    <div class="panel">
+      <blockquote class="quote rv"><p>Утро больше не начинается с разбора счетов в почте. Спорные приходят уже с объяснением, и я закрываю их за один раз.</p><footer><b>Полина Романова</b>, финансовый директор, «Северный путь» (пример)</footer></blockquote>
+      <blockquote class="quote rv"><p>Письма поставщикам звучат так, будто их писали наши закупщики. И ни одно не уходит без их проверки.</p><footer><b>Тимур Вебер</b>, руководитель отдела закупок, «Альдер» (пример)</footer></blockquote>
+    </div>
+  </div>
+</section>
+
+<div class="tail">
+
+<section id="pricing" class="sec">
+  <div class="inner">
+    <div class="sec-head">
+      <h2>Цены</h2>
+      <p>Оплата помесячная, отказаться можно в любой момент. Один счёт, письмо или файл считается за один документ. Цены указаны для примера.</p>
+    </div>
+    <div class="plans">
+      <article>
+        <h3>Старт</h3>
+        <p class="price">69&nbsp;900&nbsp;₽<span>в месяц</span></p>
+        <ul><li>1 сценарий</li><li>До 500 документов в месяц</li><li>Доступ к почте и общим дискам, результат в CSV</li></ul>
+        <button class="btn" data-plan="Старт">Заказать демо</button>
+      </article>
+      <article class="pop">
+        <h3>Команда</h3>
+        <p class="price">189&nbsp;000&nbsp;₽<span>в месяц</span></p>
+        <ul><li>5 сценариев</li><li>До 5&nbsp;000 документов в месяц</li><li>Проведение в ERP и согласование</li></ul>
+        <button class="btn" data-plan="Команда">Заказать демо</button>
+      </article>
+      <article>
+        <h3>Корпоративный</h3>
+        <p class="price">По запросу</p>
+        <ul><li>Неограниченное число сценариев</li><li>Единый вход (SSO) и выбор региона</li><li>Выгрузка журнала, персональная поддержка</li></ul>
+        <button class="btn" data-plan="Корпоративный">Заказать демо</button>
+      </article>
+    </div>
+    <div class="plan-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><span class="mono">1 / 3</span></div>
+  </div>
+</section>
+
+<section id="demo" class="sec demo">
+  <div class="shot-bg" aria-hidden="true"><picture><source media="(max-width:820px)" srcset="assets/img/k4-m.webp"><img src="assets/img/k4-d.webp" alt="" width="1600" height="900" loading="lazy"></picture></div>
+  <div class="inner demo-grid">
+    <div class="sec-head">
+      <h2>Покажем Skein на ваших документах</h2>
+      <p>Созвонимся на 15 минут. Можно заранее прислать несколько документов без имён, и мы покажем результат на них.</p>
+      <p class="note">Это демо-форма: данные никуда не отправляются и не сохраняются.</p>
+    </div>
+    <form id="demo-form" novalidate>
+      <div class="field"><label for="f-name">Имя</label><input id="f-name" name="name" autocomplete="name" required><span class="err" id="e-name" role="alert"></span></div>
+      <div class="field"><label for="f-email">Рабочая почта</label><input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required><span class="err" id="e-email" role="alert"></span></div>
+      <div class="field"><label for="f-size">Размер компании</label>
+        <select id="f-size" name="size" required><option value="">Выберите</option><option>1&ndash;19 человек</option><option>20&ndash;49 человек</option><option>50&ndash;200 человек</option><option>Более 200</option></select><span class="err" id="e-size" role="alert"></span></div>
+      <div class="field"><label for="f-plan">Тариф</label>
+        <select id="f-plan" name="plan"><option>Пока не знаю</option><option>Старт</option><option>Команда</option><option>Корпоративный</option></select></div>
+      <div class="field wide"><label for="f-task">Какую задачу хотите поручить? <span class="opt">Необязательно</span></label><textarea id="f-task" name="task" rows="3"></textarea></div>
+      <button class="btn lg wide" type="submit">Запросить демо</button>
+    </form>
+    <div id="demo-ok" class="ok" role="status" tabindex="-1" hidden>
+      <h3>Спасибо, <span id="ok-name"></span>.</h3>
+      <p>Это демо-сайт, поэтому ничего не отправлено. В настоящем сервисе заявку увидели бы в течение рабочего дня.</p>
+      <button class="btn ghost-d" id="ok-edit" type="button">Изменить данные</button>
+    </div>
+  </div>
+</section>
+
+</div>
+</main>
+
+<footer class="foot">
+  <div class="inner foot-in">
+    <a class="logo" href="#top" data-top><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 18c0-9 8-14 13-9s-3 11-8 8 0-10 9-8"/></svg>skein</a>
+    <p>Демо-проект, компания вымышленная.</p>
+    <nav aria-label="Правовая информация"><a href="privacy.html">Конфиденциальность</a><a href="terms.html">Условия</a></nav>
+  </div>
+</footer>
+</div>
+
+<script src="assets/site.js?v=my0e4b05"></script>
+</body>
+</html>
